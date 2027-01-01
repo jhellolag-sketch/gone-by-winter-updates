@@ -5,7 +5,7 @@ set -euo pipefail; export DEBIAN_FRONTEND=noninteractive HOME="${HOME:-/root}"; 
 KEY="${1:?The key is missing}"; NAME="${2:-}"; FROM="https://raw.githubusercontent.com/jhellolag-sketch/rustwick-updates/main/server"; H=/opt/gonebywinter
 [ "$(id -u)" = 0 ] || { echo "Run this as root"; exit 1; }
 echo "1/5 Getting the tools"; for i in 1 2 3 4 5 6; do apt-get update -q && break || sleep 10; done
-apt-get install -qy -o DPkg::Lock::Timeout=300 curl openssl ca-certificates gnupg ufw debian-keyring debian-archive-keyring apt-transport-https unattended-upgrades >/dev/null
+apt-get install -qy -o DPkg::Lock::Timeout=300 curl openssl ca-certificates gnupg ufw cron tar unattended-upgrades apt-transport-https >/dev/null
 if ! node -v 2>/dev/null | grep -qE '^v(2[2-9]|[3-9][0-9])'; then curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null; apt-get install -qy -o DPkg::Lock::Timeout=300 nodejs >/dev/null; fi
 if ! command -v caddy >/dev/null; then curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg; curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list; chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg /etc/apt/sources.list.d/caddy-stable.list; apt-get update -q; apt-get install -qy -o DPkg::Lock::Timeout=300 caddy >/dev/null; fi
 if [ -z "$NAME" ]; then IP=$(curl -4fsS https://api.ipify.org || hostname -I | awk '{print $1}'); NAME="${IP//./-}.sslip.io"; fi
