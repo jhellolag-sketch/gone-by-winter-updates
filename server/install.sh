@@ -1,7 +1,7 @@
 #!/bin/bash
 # Gone by Winter: sets up the online server on a fresh Ubuntu or Debian machine, and keeps it up to date.
 # Copyright 2026 EVIL KING STUDIO. All rights reserved.      use:  bash install.sh <key> [address of your own, like play.example.com]
-set -euo pipefail; export DEBIAN_FRONTEND=noninteractive
+set -euo pipefail; export DEBIAN_FRONTEND=noninteractive HOME="${HOME:-/root}"; cd /root
 KEY="${1:?The key is missing}"; NAME="${2:-}"; FROM="https://raw.githubusercontent.com/jhellolag-sketch/rustwick-updates/main/server"; H=/opt/gonebywinter
 [ "$(id -u)" = 0 ] || { echo "Run this as root"; exit 1; }
 echo "1/5 Getting the tools"; for i in 1 2 3 4 5 6; do apt-get update -q && break || sleep 10; done
