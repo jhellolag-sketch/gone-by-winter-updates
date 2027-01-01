@@ -90,5 +90,5 @@ ${NAME//,/, } {
 }
 E
 ufw allow 22/tcp >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw --force enable >/dev/null; dpkg-reconfigure -f noninteractive unattended-upgrades >/dev/null 2>&1 || true
-systemctl daemon-reload; systemctl enable --now gonebywinter gbw-update.timer >/dev/null 2>&1; systemctl restart caddy
+systemctl daemon-reload; systemctl enable --now gonebywinter gbw-update.timer >/dev/null 2>&1; systemctl restart gonebywinter caddy
 echo "5/5 Trying it"; sleep 5; curl -fsS http://127.0.0.1:8080/status && echo; echo; echo "Done. The game is at:  https://${NAME%%,*}"
